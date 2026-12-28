@@ -27,7 +27,7 @@
   var topbar = document.querySelector('.topbar');
   function onScroll() { topbar.classList.toggle('scrolled', window.scrollY > 20); }
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
-  var items2 = document.querySelectorAll('#main > article, .reveal');
+  var items2 = document.querySelectorAll('#main > article, .reveal, .app-feature');
   items2.forEach(function (el) { el.classList.add('reveal'); });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
