@@ -191,3 +191,55 @@ body.home{background:linear-gradient(180deg,#1b3558 0,#2f5a8a 38vh,#6f9bbd 72vh,
   animation:drift2 16s ease-in-out infinite alternate}
 @keyframes drift2{from{background-position:30% 50%}to{background-position:70% 50%}}
 .js .home .raven-window{animation-name:drift2}
+
+/* Natt-tema (near-black, blå glød) – valgbart via knapp i menyen */
+.theme-toggle{margin-left:.5rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-size:1.05rem;line-height:1;display:grid;place-items:center;transition:transform .3s,background .2s}
+.theme-toggle:hover{transform:rotate(25deg);background:var(--bg-2)}
+.home .theme-toggle{color:#fff;border-color:rgba(255,255,255,.35)}
+@media (max-width:720px){.theme-toggle{position:absolute;right:calc(1.25rem + 54px);top:.75rem}}
+:root[data-theme=night]{
+  --bg:#05070d; --bg-2:#0a1120; --card:#0b1220; --line:#16233d;
+  --text:#e6eefc; --muted:#8aa0c4; --accent:#5aa9ff; --accent-2:#2f7de1;
+  --shadow:0 0 0 1px rgba(90,169,255,.08),0 20px 60px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+[data-theme=night] body{background-color:var(--bg)}
+[data-theme=night] body:before{background:#1d4f8f;opacity:.35}[data-theme=night] body:after{background:#2a1f6b;opacity:.35}
+[data-theme=night] .topbar{background:color-mix(in srgb,#05070d 75%,transparent)}
+[data-theme=night] .logo,[data-theme=night] h2,[data-theme=night] h1{color:var(--text)}
+[data-theme=night] .major h2{background:linear-gradient(120deg,#fff,#5aa9ff);-webkit-background-clip:text;background-clip:text}
+[data-theme=night] #nav a{color:var(--muted)}
+[data-theme=night] #nav a:hover{color:#fff;background:rgba(90,169,255,.12)}
+[data-theme=night] #nav li.active a{background:rgba(90,169,255,.18);box-shadow:inset 0 0 0 1px rgba(90,169,255,.5);color:#fff}
+[data-theme=night] .date{color:#5aa9ff;letter-spacing:.28em}
+[data-theme=night] #main>article{background:linear-gradient(160deg,#0b1424,#070b16);border-color:var(--line)}
+[data-theme=night] #main>article:not(.lab):hover{border-color:#3a86d6;box-shadow:0 0 40px rgba(58,134,214,.25)}
+[data-theme=night] #main>article:not(.lab):before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(58,134,214,.22),transparent 60%)}
+[data-theme=night] .button{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #5aa9ff,0 0 22px rgba(90,169,255,.25);letter-spacing:.06em}
+[data-theme=night] .button:hover{background:rgba(90,169,255,.18)}
+[data-theme=night] .progress{background:linear-gradient(90deg,#2f7de1,#5aa9ff,#7a5cff)}
+[data-theme=night] footer#footer{background:transparent;border-top-color:var(--line)}
+[data-theme=night] .scene .cloud{opacity:.08}
+[data-theme=night] .scene .r1{fill:#16315c;opacity:.5}[data-theme=night] .scene .r2{fill:#0f2447;opacity:.7}[data-theme=night] .scene .r3{fill:#081428;opacity:.9}
+[data-theme=night] .raven{fill:#9cc8ff}
+[data-theme=night].home,[data-theme=night] body.home{background:linear-gradient(180deg,#010206 0,#07122a 45vh,#0d2a55 85vh,#05070d 118vh) no-repeat}
+[data-theme=night] .home .hero h1 .w{background:linear-gradient(110deg,#fff 60%,#7fbcff);-webkit-background-clip:text;background-clip:text}
+[data-theme=night] .home .hero .button{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #fff,0 0 30px rgba(90,169,255,.4)}
+[data-theme=night] .home .topbar.scrolled{background:rgba(2,4,10,.85)}
+[data-theme=night] .fab .button{background:rgba(5,10,22,.8);box-shadow:inset 0 0 0 1px #5aa9ff,0 0 24px rgba(90,169,255,.3)}
+[data-theme=night] .raven-window{background-image:url(../../images/raven-fill-night.svg)}
+[data-theme=night] .home .hero-logo{filter:drop-shadow(0 0 1.5px #7fbcff) drop-shadow(0 0 40px rgba(58,134,214,.55))}
+.constellation{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1s}
+[data-theme=night] .constellation{opacity:1}
+.home .hero{position:relative}
+
+/* Undersider: hero-banner med stor sentrert tittel (etter referansen) */
+body.sub{background:linear-gradient(180deg,#1b3558 0,#2f5a8a 28vh,#6f9bbd 48vh,#c9d9ea 62vh,var(--bg) 78vh) no-repeat}
+[data-theme=night] body.sub{background:linear-gradient(180deg,#010206 0,#07122a 30vh,#0d2a55 55vh,#05070d 80vh) no-repeat}
+.page-hero{min-height:52vh;display:grid;place-items:center;text-align:center;padding:7rem 1.25rem 4rem}
+.page-hero h1{margin:0;font-size:clamp(2.6rem,8vw,5.6rem);letter-spacing:.04em;text-transform:uppercase;color:#fff;text-shadow:0 4px 30px rgba(10,25,50,.5);animation:up .9s .1s both}
+.page-hero .date{color:rgba(255,255,255,.85);letter-spacing:.3em;animation:up .9s both}
+.sub #main{margin-top:-2.5rem;position:relative}
+.sub footer#footer{position:relative;background:var(--bg)}
+[data-theme=night] .sub footer#footer{background:transparent}
+.sub #main>article.featured header.major{text-align:left}

@@ -87,4 +87,40 @@
       logo.style.transform = 'perspective(700px) rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 10) + 'deg)';
     });
   }
+
+  // Tema-knapp (dag/natt)
+  var root = document.documentElement;
+  var tb = document.createElement('button'); tb.className = 'theme-toggle'; tb.type = 'button';
+  function paint() { var n = root.dataset.theme === 'night'; tb.textContent = n ? '\u2600' : '\u263E'; tb.setAttribute('aria-label', lang === 'en' ? (n ? 'Day mode' : 'Night mode') : (n ? 'Dagmodus' : 'Nattmodus')); }
+  tb.addEventListener('click', function () {
+    var n = root.dataset.theme === 'night';
+    if (n) delete root.dataset.theme; else root.dataset.theme = 'night';
+    try { localStorage.setItem('rs-theme', n ? 'day' : 'night'); } catch (e) {}
+    paint();
+  });
+  paint(); nav.appendChild(tb);
+  // Stjernebilde: noder som kobles sammen og reagerer på musa (kun natt, kun forside)
+  var hero = document.querySelector('.hero');
+  if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var cv = document.createElement('canvas'); cv.className = 'constellation'; hero.insertBefore(cv, hero.firstChild);
+    var cx = cv.getContext('2d'), pts = [], mx = -999, my = -999;
+    function size() { cv.width = hero.clientWidth; cv.height = hero.clientHeight; pts = []; var n = Math.min(70, Math.round(cv.width / 22));
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 }); }
+    size(); window.addEventListener('resize', size);
+    hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    (function loop() {
+      if (root.dataset.theme === 'night') {
+        cx.clearRect(0, 0, cv.width, cv.height);
+        pts.forEach(function (p, i) {
+          p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > cv.width) p.vx *= -1; if (p.y < 0 || p.y > cv.height) p.vy *= -1;
+          cx.fillStyle = 'rgba(160,205,255,.85)'; cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 6.3); cx.fill();
+          for (var k = i + 1; k < pts.length; k++) { var q = pts[k], d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < 120) { cx.strokeStyle = 'rgba(90,169,255,' + (.35 * (1 - d / 120)) + ')'; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q.x, q.y); cx.stroke(); } }
+          var dm = Math.hypot(p.x - mx, p.y - my);
+          if (dm < 160) { cx.strokeStyle = 'rgba(255,255,255,' + (.5 * (1 - dm / 160)) + ')'; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(mx, my); cx.stroke(); }
+        });
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
 })();
