@@ -243,3 +243,27 @@ body.sub{background:linear-gradient(180deg,#1b3558 0,#2f5a8a 28vh,#6f9bbd 48vh,#
 .sub footer#footer{position:relative;background:var(--bg)}
 [data-theme=night] .sub footer#footer{background:transparent}
 .sub #main>article.featured header.major{text-align:left}
+
+@font-face{font-family:Jost;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/jost-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/jost-latin-wght-italic.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/playfair-display-latin-600-normal.woff2) format("woff2")}
+/* Typografi (inspirert av Futura): Jost + Playfair Display, og grå/blå-palett */
+:root{--font:Jost,"Futura","Century Gothic","Segoe UI",system-ui,sans-serif;--serif:"Playfair Display",Georgia,serif;--charcoal:#2b292f;--grey:#626262;--silver:#cacaca}
+body{font-family:var(--font);font-weight:300;font-size:1.15rem}
+p,li{font-weight:300}
+h1,h2,h3,.logo,.button,#nav a,.date{font-family:var(--font)}
+#main>article h2,#main>article h3{font-family:var(--serif);font-weight:600;letter-spacing:0}
+.page-hero h1,.home .hero h1{font-weight:500;letter-spacing:.02em}
+.page-hero h1{font-weight:400;letter-spacing:.12em}
+.tagline{font-weight:300}
+.button,#nav a,.date{font-weight:500;letter-spacing:.08em}
+.date{letter-spacing:.3em}
+.logo{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:1.05rem}
+:root[data-theme=night]{--bg:#050b18;--bg-2:#0a1730;--card:#0c1a33;--line:#17304f;--muted:#a9bdd6;--accent:#5aa9ff;--accent-2:#4a7aa8}
+[data-theme=night] #main>article{background:linear-gradient(160deg,#0d1d38,#08111f)}
+[data-theme=night] #nav a{color:#bcd0e8}
+[data-theme=night].home,[data-theme=night] body.home{background:linear-gradient(180deg,#010206 0,#07122a 45vh,#0d2a55 85vh,#050b18 118vh) no-repeat}
+[data-theme=night] body.sub{background:linear-gradient(180deg,#010206 0,#07122a 30vh,#0d2a55 55vh,#050b18 80vh) no-repeat}
+[data-theme=night] body{background-color:#050b18}
+:root:not([data-theme=night]){--text:#14243b;--muted:#56677f}
+.fab .button{font-family:var(--font)!important}
