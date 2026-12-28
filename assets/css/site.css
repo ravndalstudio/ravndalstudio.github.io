@@ -1,9 +1,11 @@
 /* Ravndal Studio – moderne design (erstatter Massively-malen på hovedsidene) */
 :root{
-  --bg:#f7f5ff; --bg-2:#efeaff; --card:#ffffff; --line:#e4defa;
-  --text:#1b1840; --muted:#625f86; --accent:#5b5bf0; --accent-2:#ff5fa2; --accent-3:#ffb347;
+  --bg:#f3f6fb; --bg-2:#e8eff7; --card:#ffffff; --line:#d9e3ef;
+  --text:#14243b; --muted:#56677f;
+  --navy:#1b3558; --blue:#4a7aa8; --sky:#8fb3d1; --sand:#e8b98f;
+  --accent:#2c5a8c; --accent-2:#4a7aa8; --accent-3:#e8b98f;
   --radius:20px; --maxw:1080px;
-  --shadow:0 12px 40px rgba(91,91,240,.14);
+  --shadow:0 12px 40px rgba(27,53,88,.12);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -12,8 +14,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 1.0625rem/1.7 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);
   overflow-x:hidden}
 body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.40;pointer-events:none;animation:drift 22s ease-in-out infinite alternate}
-body:before{width:520px;height:520px;background:var(--accent);top:-160px;right:-120px}
-body:after{width:460px;height:460px;background:var(--accent-2);bottom:-160px;left:-140px;animation-duration:28s;opacity:.35}
+body:before{width:520px;height:520px;background:var(--sky);top:-160px;right:-120px}
+body:after{width:460px;height:460px;background:var(--sand);bottom:-160px;left:-140px;animation-duration:28s;opacity:.30}
 @keyframes drift{to{transform:translate(-60px,80px) scale(1.15)}}
 img{max-width:100%;height:auto}
 a{color:var(--accent);text-decoration:none}
@@ -27,12 +29,12 @@ a:hover{text-decoration:underline}
 .topbar-in{max-width:var(--maxw);margin:0 auto;padding:.75rem 1.25rem;display:flex;align-items:center;gap:1rem}
 .logo{font-weight:700;letter-spacing:.02em;color:var(--text);font-size:1.15rem;display:flex;align-items:center;gap:.6rem}
 .logo:hover{text-decoration:none}
-.logo::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.logo::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--sand))}
 #nav{margin-left:auto;display:flex;align-items:center}
 #nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:.25rem}
 #nav a{display:block;padding:.45rem .9rem;border-radius:999px;color:var(--muted);font-weight:500;font-size:.98rem}
 #nav a:hover{color:var(--accent);background:var(--bg-2);text-decoration:none}
-#nav li.active a{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+#nav li.active a{color:#fff;background:linear-gradient(135deg,var(--navy),var(--blue))}
 #nav .icons{margin-left:.5rem;padding-left:.5rem;border-left:1px solid var(--line)}
 #nav .label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #nav .icon:before{font-family:"Font Awesome 5 Brands";font-weight:400}
@@ -58,7 +60,7 @@ main,#main{max-width:var(--maxw);margin:0 auto;padding:clamp(1rem,3vw,2rem) 1.25
 .card.featured,#main>article.featured{background:linear-gradient(160deg,#fff,var(--bg-2))}
 h1,h2,h3{line-height:1.2;margin:0 0 .6em;letter-spacing:-.01em}
 h2{font-size:clamp(1.6rem,4vw,2.3rem)}
-.major h2{font-size:clamp(2rem,6vw,3.4rem);background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.major h2{font-size:clamp(2rem,6vw,3.4rem);background:linear-gradient(120deg,var(--navy),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 p{margin:0 0 1em;color:color-mix(in srgb,var(--text) 85%,var(--muted))}
 .date{display:inline-block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.6rem}
 .text-center,#main[align=center] article{text-align:center}
@@ -67,12 +69,12 @@ header.major p{max-width:62ch}
 
 /* Hero (forside) */
 .hero{max-width:var(--maxw);margin:0 auto;padding:clamp(2rem,6vw,4.5rem) 1.25rem 1rem;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,5vw,3.5rem);align-items:center}
-.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;margin:0 0 .5em;letter-spacing:-.02em;background:linear-gradient(110deg,var(--accent) 10%,var(--accent-2) 50%,var(--accent-3) 90%,var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;margin:0 0 .5em;letter-spacing:-.02em;background:linear-gradient(110deg,var(--navy) 15%,var(--blue) 55%,#c98d5e 95%,var(--navy));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
 @keyframes shine{to{background-position:200% center}}
 .tagline{font-style:italic;color:var(--muted);font-size:1.15rem;margin:0 0 1.5rem}
 .tagline:after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:.25em;vertical-align:-.15em;background:var(--accent);animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.hero-logo{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:1;border-radius:28px;overflow:hidden;box-shadow:0 0 0 4px #fff,0 25px 70px color-mix(in srgb,var(--accent-2) 35%,transparent);animation:float 7s ease-in-out infinite}
+.hero-logo{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:1;border-radius:28px;overflow:hidden;box-shadow:0 0 0 4px #fff,0 25px 70px color-mix(in srgb,var(--blue) 40%,transparent);animation:float 7s ease-in-out infinite}
 .hero-logo img{width:100%;height:100%;object-fit:cover;display:block;}
 
 @keyframes float{50%{transform:translateY(-12px)}}
@@ -82,8 +84,8 @@ header.major p{max-width:62ch}
 /* Buttons */
 .actions{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-wrap:wrap;gap:.75rem}
 .actions.special{justify-content:center}
-.button{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:0;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 35%,transparent);font-size:1rem}
-.button:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 45%,transparent)}
+.button{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--navy),var(--blue));border:0;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 20px color-mix(in srgb,var(--navy) 35%,transparent);font-size:1rem}
+.button:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 10px 28px color-mix(in srgb,var(--navy) 45%,transparent)}
 .button.disabled{background:transparent;box-shadow:inset 0 0 0 2px currentColor;cursor:default;transform:none}
 .button.icon:before{font-family:"Font Awesome 5 Free";font-weight:900}
 .button.fa-arrow-down:before{content:"\f063"}
@@ -114,18 +116,42 @@ header.major p{max-width:62ch}
 footer#footer{border-top:1px solid var(--line);text-align:center;padding:2rem 1.25rem;color:var(--muted);font-size:.92rem}
 footer#footer p{margin:0;color:inherit}
 
-/* Animasjon */
-.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+/* Animasjon og flyt */
+.js .reveal{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+@media (min-width:761px){.js #main>.reveal:nth-child(odd){transform:translate(-60px,30px) scale(.97)}.js #main>.reveal:nth-child(even){transform:translate(60px,30px) scale(.97)}}
 .js .reveal.in{opacity:1;transform:none}
-.js .hero>*{animation:up .8s both}.js .hero>*:nth-child(2){animation-delay:.15s}
+.js .hero h1 .w{background:linear-gradient(110deg,var(--navy) 15%,var(--blue) 55%,#c98d5e 95%,var(--navy));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;opacity:0;transform:translateY(.6em) rotate(3deg);animation:word .8s cubic-bezier(.2,.7,.2,1) forwards,shine 8s linear infinite;animation-delay:calc(var(--i)*.14s + .1s),0s}
+@keyframes word{to{opacity:1;transform:none}}
+.js .hero-logo{animation:pop 1s .3s cubic-bezier(.2,.9,.3,1.3) both,float 7s 1.3s ease-in-out infinite}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
+.js .hero .tagline,.js .hero .actions{animation:up .8s .9s both}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-#main>article:not(.lab){transition:border-color .3s,transform .3s}
-#main>article:not(.lab):hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-3px)}
-#main>article:not(.lab):before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.caret{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-.15em;background:var(--blue);animation:blink .7s steps(1) infinite}
+.caret.done{opacity:0;animation:none;transition:opacity .6s}
+@keyframes blink{50%{opacity:0}}
+/* Scene: fjell med parallax, skyer og ravn */
+.scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.scene svg.ridge{position:absolute;left:-5%;width:110%;bottom:0;will-change:transform}
+.scene .r1{height:46vh;fill:#c9d9ea;opacity:.55}.scene .r2{height:36vh;fill:#9fbad4;opacity:.5}.scene .r3{height:26vh;fill:#6e94ba;opacity:.4}
+.scene .cloud{position:absolute;height:60px;width:200px;border-radius:60px;background:#fff;opacity:.7;filter:blur(14px);animation:cloud linear infinite}
+.scene .c1{top:14%;animation-duration:70s}.scene .c2{top:30%;width:300px;animation-duration:110s;animation-delay:-40s}.scene .c3{top:6%;width:240px;animation-duration:90s;animation-delay:-70s}
+@keyframes cloud{from{transform:translateX(-350px)}to{transform:translateX(110vw)}}
+.raven{position:absolute;top:22%;left:-80px;width:56px;fill:var(--navy);opacity:.75;animation:fly 26s linear infinite;animation-delay:2s}
+.raven .wing{transform-origin:28px 14px;animation:flap .5s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.35)}}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(28vw,-40px)}50%{transform:translate(55vw,20px)}75%{transform:translate(85vw,-30px)}100%{transform:translate(115vw,10px)}}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--navy),var(--blue),var(--sand));z-index:100}
+#nav a{position:relative}
+#nav li:not(.active) a:after{content:"";position:absolute;left:.9rem;right:.9rem;bottom:.25rem;height:2px;background:var(--sand);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+#nav li:not(.active) a:hover:after{transform:scaleX(1)}
+.hero-logo{transform-style:preserve-3d;transition:transform .15s}
+#main>article:not(.lab){transition:border-color .3s,transform .3s,box-shadow .3s}
+#main>article:not(.lab):hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--line));transform:translateY(-4px);box-shadow:0 20px 50px rgba(27,53,88,.18)}
+#main>article:not(.lab):before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--sand) 30%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
 #main>article:not(.lab):hover:before{opacity:1}
 .button{position:relative;overflow:hidden}
 .button:not(.disabled):after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
 .button:not(.disabled):hover:after{left:130%}
-.app-icon{transition:transform .4s}.app-card:hover .app-icon{transform:scale(1.06) rotate(-3deg)}
+.app-icon{transition:transform .4s}.app-card:hover .app-icon{transform:scale(1.08) rotate(-4deg)}
 .topbar{transition:padding .25s,background .25s}.topbar.scrolled .topbar-in{padding-top:.4rem;padding-bottom:.4rem}
 .lab>img{transition:transform 1.2s}.lab:hover>img{transform:scale(1.05)}

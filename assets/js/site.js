@@ -42,4 +42,49 @@
       a.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
   });
+
+  // Fremdriftslinje
+  var bar2 = document.createElement('div'); bar2.className = 'progress'; document.body.appendChild(bar2);
+  // Fjell (parallax), skyer og ravn
+  var scene = document.createElement('div'); scene.className = 'scene'; scene.setAttribute('aria-hidden', 'true');
+  scene.innerHTML =
+    '<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>' +
+    '<svg class="raven" viewBox="0 0 56 28"><path d="M4 12 Q16 8 28 14 Q40 8 52 12 Q44 14 34 17 L28 22 L22 17 Q12 14 4 12Z"/><g class="wing"><path d="M28 14 Q38 -2 54 2 Q42 6 34 16Z"/><path d="M28 14 Q18 -2 2 2 Q14 6 22 16Z"/></g></svg>' +
+    '<svg class="ridge r1" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V160L120 110L240 150L380 70L520 140L660 90L800 150L940 60L1080 130L1200 100V300Z"/></svg>' +
+    '<svg class="ridge r2" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190L160 130L300 180L460 100L600 170L760 120L900 180L1040 110L1200 170V300Z"/></svg>' +
+    '<svg class="ridge r3" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V210L140 170L320 210L500 150L680 205L860 160L1040 210L1200 180V300Z"/></svg>';
+  document.body.insertBefore(scene, document.body.firstChild);
+  var ridges = scene.querySelectorAll('.ridge');
+  function parallax() {
+    var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight || 1;
+    bar2.style.width = (y / h * 100) + '%';
+    ridges.forEach(function (r, i) { r.style.transform = 'translateY(' + (-(y * (0.04 + i * 0.05))) + 'px)'; });
+  }
+  parallax(); window.addEventListener('scroll', parallax, { passive: true });
+  // Ord-for-ord overskrift og skrivemaskin-tagline
+  var h1 = document.querySelector('.hero h1');
+  if (h1) {
+    var n = 0;
+    h1.innerHTML = h1.innerHTML.split(/(<br\s*\/?>)/).map(function (part) {
+      return /^<br/.test(part) ? part : part.trim().split(/\s+/).map(function (w) { return '<span class="w" style="--i:' + (n++) + '">' + w + '</span>'; }).join(' ');
+    }).join('');
+  }
+  var tag = document.querySelector('.tagline');
+  if (tag && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var full = tag.textContent; tag.textContent = '';
+    var caret = document.createElement('span'); caret.className = 'caret';
+    tag.appendChild(caret); var k = 0;
+    setTimeout(function type() {
+      if (k < full.length) { caret.insertAdjacentText('beforebegin', full[k++]); setTimeout(type, 55); }
+      else setTimeout(function () { caret.classList.add('done'); }, 800);
+    }, 1200);
+  }
+  // 3D-tilt på logo
+  var logo = document.querySelector('.hero-logo');
+  if (logo && matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var x = (e.clientX / innerWidth - .5), y = (e.clientY / innerHeight - .5);
+      logo.style.transform = 'perspective(700px) rotateY(' + (x * 14) + 'deg) rotateX(' + (-y * 14) + 'deg)';
+    });
+  }
 })();
