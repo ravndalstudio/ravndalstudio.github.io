@@ -84,7 +84,7 @@
   if (logo && matchMedia('(hover: hover)').matches) {
     document.addEventListener('pointermove', function (e) {
       var x = (e.clientX / innerWidth - .5), y = (e.clientY / innerHeight - .5);
-      logo.style.transform = 'perspective(700px) rotateY(' + (x * 14) + 'deg) rotateX(' + (-y * 14) + 'deg)';
+      logo.style.transform = 'perspective(700px) rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 10) + 'deg)';
     });
   }
 })();

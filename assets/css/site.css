@@ -182,3 +182,12 @@ body.home{background:linear-gradient(180deg,#1b3558 0,#2f5a8a 38vh,#6f9bbd 72vh,
 .fab .button{font-family:inherit;font-weight:600;justify-content:center;box-shadow:0 10px 30px rgba(10,25,50,.3);border-radius:14px;padding:.7rem 1.3rem;font-size:.92rem;text-transform:uppercase;letter-spacing:.05em}
 .fab .button.alt{background:#14243b}
 @media (max-width:760px){.home .hero{grid-template-columns:1fr;padding-top:6rem;text-align:center}.home .hero-logo{width:min(70%,300px)}.fab{display:none}}
+
+/* Ravnen som vindu inn til landskapet */
+.home .hero-logo{width:min(100%,500px);aspect-ratio:423/451;border-radius:0;overflow:visible;box-shadow:none;background:none;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 30px 50px rgba(8,20,45,.5)) drop-shadow(0 0 28px rgba(255,255,255,.25))}
+.home .hero-logo:after{display:none}
+.raven-window{position:absolute;inset:0;-webkit-mask:url(../../images/raven-mask.png) center/contain no-repeat;mask:url(../../images/raven-mask.png) center/contain no-repeat;
+  background:url(../../images/raven-fill.svg) 50% 50%/auto 100% no-repeat;
+  animation:drift2 16s ease-in-out infinite alternate}
+@keyframes drift2{from{background-position:30% 50%}to{background-position:70% 50%}}
+.js .home .raven-window{animation-name:drift2}
