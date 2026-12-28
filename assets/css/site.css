@@ -1,0 +1,111 @@
+/* Ravndal Studio – moderne design (erstatter Massively-malen på hovedsidene) */
+:root{
+  --bg:#0c0f14; --bg-2:#131821; --card:#161c27; --line:#242c3a;
+  --text:#e8ecf3; --muted:#9aa5b8; --accent:#6ea8ff; --accent-2:#a78bfa;
+  --radius:18px; --maxw:1080px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  color-scheme:dark light;
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#f6f7fb;--bg-2:#eef0f7;--card:#fff;--line:#e2e6ef;--text:#141821;--muted:#566074;--accent:#2f6bff;--accent-2:#7c4dff;--shadow:0 10px 40px rgba(20,30,60,.10)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font:400 1.0625rem/1.7 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);
+  background-image:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--accent) 18%,transparent),transparent),radial-gradient(700px 400px at -10% 10%,color-mix(in srgb,var(--accent-2) 14%,transparent),transparent);
+  background-repeat:no-repeat}
+img{max-width:100%;height:auto}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#fff;padding:.5em 1em;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:.75rem 1.25rem;display:flex;align-items:center;gap:1rem}
+.logo{font-weight:700;letter-spacing:.02em;color:var(--text);font-size:1.15rem;display:flex;align-items:center;gap:.6rem}
+.logo:hover{text-decoration:none}
+.logo::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+#nav{margin-left:auto;display:flex;align-items:center}
+#nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:.25rem}
+#nav a{display:block;padding:.45rem .9rem;border-radius:999px;color:var(--muted);font-weight:500;font-size:.98rem}
+#nav a:hover{color:var(--text);background:var(--bg-2);text-decoration:none}
+#nav li.active a{color:var(--text);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+#nav .icons{margin-left:.5rem;padding-left:.5rem;border-left:1px solid var(--line)}
+#nav .label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#nav .icon:before{font-family:"Font Awesome 5 Brands";font-weight:400}
+.nav-toggle{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:44px;height:44px;cursor:pointer}
+.nav-toggle span,.nav-toggle span:before,.nav-toggle span:after{display:block;width:20px;height:2px;background:currentColor;position:relative;margin:auto;border-radius:2px;content:"";transition:.2s}
+.nav-toggle span:before{position:absolute;top:-6px;left:0}.nav-toggle span:after{position:absolute;top:6px;left:0}
+.nav-toggle[aria-expanded=true] span{background:transparent}
+.nav-toggle[aria-expanded=true] span:before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded=true] span:after{top:0;transform:rotate(-45deg)}
+@media (max-width:720px){
+  #nav{flex-direction:column;align-items:stretch}
+  .nav-toggle{display:block}
+  #nav{position:absolute;left:0;right:0;top:100%;margin:0;background:var(--bg);border-bottom:1px solid var(--line);display:none;padding:.5rem 1.25rem 1rem}
+  #nav.open{display:block}
+  #nav ul{flex-direction:column;align-items:stretch}
+  #nav a{padding:.8rem 1rem;font-size:1.05rem}
+  #nav .icons{margin:.5rem 0 0;padding:.5rem 0 0;border-left:0;border-top:1px solid var(--line)}
+}
+
+/* Layout */
+main,#main{max-width:var(--maxw);margin:0 auto;padding:clamp(1.5rem,5vw,3.5rem) 1.25rem 3rem;display:grid;gap:1.5rem}
+.card,#main>article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.4rem,4vw,2.5rem);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card.featured,#main>article.featured{background:linear-gradient(160deg,var(--card),var(--bg-2))}
+h1,h2,h3{line-height:1.2;margin:0 0 .6em;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,4vw,2.3rem)}
+.major h2{font-size:clamp(2rem,6vw,3.4rem);background:linear-gradient(120deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 1em;color:color-mix(in srgb,var(--text) 88%,var(--muted))}
+.date{display:inline-block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.6rem}
+.text-center,#main[align=center] article{text-align:center}
+header.major p{max-width:62ch}
+#main[align=center] header.major p{margin-inline:auto}
+
+/* Hero (forside) */
+#intro{min-height:62vh;display:grid;place-items:end center;padding:2rem 1.25rem 3rem;position:relative;background-size:cover;background-position:center;isolation:isolate}
+#intro::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,10,16,.25),var(--bg));z-index:-1}
+#intro .actions{margin:0}
+
+/* Buttons */
+.actions{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-wrap:wrap;gap:.75rem}
+.actions.special{justify-content:center}
+.button{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:0;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 35%,transparent);font-size:1rem}
+.button:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 45%,transparent)}
+.button.disabled{background:transparent;box-shadow:inset 0 0 0 2px currentColor;cursor:default;transform:none}
+.button.icon:before{font-family:"Font Awesome 5 Free";font-weight:900}
+.button.fa-arrow-down:before{content:"\f063"}
+
+/* Portefølje */
+.lab{min-height:380px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:clamp(2rem,8vw,5rem)!important}
+.lab>img{z-index:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.lab:before{content:"";z-index:1;position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.72))}
+.lab>div{z-index:2;position:relative;width:100%;max-width:60ch}
+.lab h2,.lab p{color:#fff;background:none;-webkit-text-fill-color:#fff}
+.lab .date{color:#cfd6e6}
+.lab .button.disabled{color:#fff}
+.app-card{align-content:center;grid-template-rows:auto auto auto auto;display:grid;grid-template-columns:auto 1fr;gap:1.5rem 2rem;align-items:center}
+.app-card>header{grid-column:2;margin:0}.app-card>header h2{margin-bottom:.2em}.app-card p{margin:0}
+.app-card>a.image{grid-row:1/span 4;grid-column:1;align-self:center}
+.app-card>*:not(a.image):not(header){grid-column:2}
+.app-card .app-icon{width:150px;height:150px;border-radius:32px;box-shadow:var(--shadow);display:block}
+.badges{display:flex;flex-wrap:wrap;gap:.75rem}
+.badges img{height:44px;width:auto;display:block}
+.app-card .actions{margin:0}
+@media (max-width:720px){
+  .app-card{grid-template-columns:1fr;text-align:center}
+  .app-card>*,.app-card>header,.app-card>a.image{grid-column:1!important;grid-row:auto!important}
+  .app-card .app-icon{margin:0 auto}.badges,.app-card .actions{justify-content:center}
+}
+
+/* Footer */
+footer#footer{border-top:1px solid var(--line);text-align:center;padding:2rem 1.25rem;color:var(--muted);font-size:.92rem}
+footer#footer p{margin:0;color:inherit}
+
+/* Fade-in */
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#main>article{animation:up .6s both}
+#main>article:nth-child(2){animation-delay:.08s}#main>article:nth-child(3){animation-delay:.16s}#main>article:nth-child(4){animation-delay:.24s}
