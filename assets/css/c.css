@@ -101,3 +101,20 @@ a{color:inherit}h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15}img{max-wi
 .page .posts article h2{font-size:clamp(1.3rem,2.4vw,1.7rem)}
 .page .post .actions.special{justify-content:flex-start}
 body.home .wm{display:none}
+
+/* bred skjerm: innhold i midtstilt bredde, store bilder, landskap i bunnen */
+.ridge{position:fixed;left:-5%;width:110%;bottom:-1px;height:34vh;z-index:-1;pointer-events:none;transform-origin:50% 100%;will-change:transform}
+.hero{min-height:100svh}.hero img{width:min(86vw,calc(56vh * 2.33),1500px)}
+.hero h1{font-size:clamp(.9rem,1.5vw,1.9rem)}.hero .tag{font-size:clamp(1rem,1.4vw,1.5rem)}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,8rem);align-items:center;max-width:1600px;margin:0 auto;min-height:90svh;padding:6rem clamp(1.1rem,5vw,6rem) 10vh}
+.st.r{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.st .panel{max-width:none}.st .panel h2{font-size:clamp(2rem,4.2vw,4.4rem)}.st .panel p{font-size:clamp(1.05rem,1.35vw,1.5rem)}
+.st.mid{grid-template-columns:minmax(0,820px);justify-content:center;text-align:center}
+.vis{display:flex;justify-content:center;align-items:center;gap:clamp(.8rem,2vw,2.4rem);text-decoration:none}
+.vis img{display:block;height:min(66vh,calc(100vw * .42));width:auto;max-width:48%;border-radius:clamp(18px,2vw,34px);box-shadow:0 30px 70px rgba(5,18,40,.45);transition:transform .6s}
+.vis img:first-child{transform:rotate(-3deg) translateY(-3%)}.vis img:last-child{transform:rotate(3deg) translateY(6%)}
+.vis:hover img:first-child{transform:rotate(-4.5deg) translateY(-6%)}.vis:hover img:last-child{transform:rotate(4.5deg) translateY(9%)}
+.ghost,.bird{width:clamp(90px,11vw,230px)}
+@media (max-width:900px){.st,.st.r{grid-template-columns:1fr;min-height:0;gap:2rem;padding-bottom:5rem}.st.r .vis{order:2}.vis img{height:min(52vh,95vw)}.ridge{height:22vh}}
+.hero{padding-bottom:26vh}.hero img{width:min(86vw,calc(46vh * 2.33),1400px)}.hero .go{margin-top:1.6rem}
+@media (max-width:900px){.hero{padding-bottom:18vh}.hero img{width:min(86vw,calc(40vh * 2.33))}}

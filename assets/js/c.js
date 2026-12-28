@@ -12,7 +12,8 @@
   }
   // ravnens bane på forsiden: [seksjon, x i vw, y i vh]
   var bird = d.getElementById('bird'), ghosts = [].slice.call(d.querySelectorAll('.ghost')), S = [].slice.call(d.querySelectorAll('.story'));
-  var K = [[0, 50, 52], [1, 70, 42], [2, 28, 46], [3, 50, 72], [3.01, 50, 72]];
+  var K = [[0, 50, 40], [1, 32, 19], [2, 68, 19], [3, 88, 34], [3.01, 88, 34]];
+  var R = [1, 2, 3, 4].map(function (i) { return d.getElementById('r' + i); }), dep = [.12, .3, .55, .9];
   function pos(s) {
     var last = K.length - 2; s = Math.max(0, Math.min(3, s));
     for (var i = 0; i <= last; i++) if (s <= K[i + 1][0]) {
@@ -29,6 +30,7 @@
   function frame() {
     var h = root.scrollHeight - innerHeight, p = h > 0 ? scrollY / h : 0;
     if (sky) sky.style.background = skyAt(p);
+    R.forEach(function (r, i) { if (r) r.style.transform = 'scale(' + (1 + p * dep[i] * 1.1) + ')'; });
     if (nav) nav.classList.toggle('scrolled', scrollY > 40);
     if (bird && S.length > 3) {
       var mid = scrollY + innerHeight / 2, s = 0;
