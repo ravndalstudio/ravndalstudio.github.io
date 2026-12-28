@@ -20,7 +20,7 @@ a{color:inherit}h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15}img{max-wi
 /* knapper og småting */
 .btn,.button{display:inline-block;text-decoration:none;font:500 .82rem Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.9rem 1.6rem;border-radius:99px;background:#fff;color:var(--navy);border:0;cursor:pointer;transition:transform .3s,box-shadow .3s;box-shadow:none;height:auto;line-height:1.4}
 .btn:hover,.button:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(5,20,45,.35);background:#fff;color:var(--navy)}
-.btn.sand,.button.sand{background:var(--sand)}.btn.ghost,.button.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.btn.sand,.button.sand{background:var(--sand)}.btn.line,.button.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
 .eyebrow,.date{display:block;font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;opacity:.85;margin:0 0 .6rem}
 .actions{list-style:none;margin:1.4rem 0 0;padding:0;display:flex;gap:.8rem;flex-wrap:wrap}.actions.special{justify-content:center}
 /* rullegardin-animasjon */

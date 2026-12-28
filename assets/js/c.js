@@ -43,6 +43,8 @@
       ghosts.forEach(function (g, i) { place(g, s - 0.06 * (i + 1), .8 - .12 * i, vis * (.3 - .08 * i)); });
     }
   }
+  // e-postlenker settes sammen i nettleseren, så adressen ikke står i kildekoden
+  d.querySelectorAll('a.m').forEach(function (a) { var m = a.dataset.u + '@' + a.dataset.d; a.href = 'mailto:' + m; if (!a.dataset.t) a.textContent = m; });
   var ticking = false;
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }, { passive: true });
   addEventListener('resize', frame); frame();
