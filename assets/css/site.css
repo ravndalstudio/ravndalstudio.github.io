@@ -267,3 +267,6 @@ h1,h2,h3,.logo,.button,#nav a,.date{font-family:var(--font)}
 [data-theme=night] body{background-color:#050b18}
 :root:not([data-theme=night]){--text:#14243b;--muted:#56677f}
 .fab .button{font-family:var(--font)!important}
+/* Robust overskrift: ren hvit tekst (ingen gradient-klipping) */
+.home .hero h1 .w,[data-theme=night] .home .hero h1 .w{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.home .hero h1 .w:last-child{color:#f6dcc0!important;-webkit-text-fill-color:#f6dcc0!important}
