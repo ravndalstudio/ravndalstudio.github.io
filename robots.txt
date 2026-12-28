@@ -7,4 +7,4 @@ User-agent: *
 Content-Signal: search=yes, ai-train=no, ai-input=yes
 Disallow: /appartment/
 
-Sitemap: https://ravndalstudio.com/sitemap.xml
+Sitemap: https://www.ravndalstudio.com/sitemap.xml
