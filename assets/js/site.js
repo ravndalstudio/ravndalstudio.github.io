@@ -102,7 +102,7 @@
   // Stjernebilde: noder som kobles sammen og reagerer på musa (kun natt, kun forside)
   var hero = document.querySelector('.hero');
   if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var cv = document.createElement('canvas'); cv.className = 'constellation'; hero.insertBefore(cv, hero.firstChild);
+    var cv = document.createElement('canvas'); cv.hidden = true; cv.className = 'constellation'; hero.insertBefore(cv, hero.firstChild);
     var cx = cv.getContext('2d'), pts = [], mx = -999, my = -999;
     function size() { cv.width = hero.clientWidth; cv.height = hero.clientHeight; pts = []; var n = Math.min(70, Math.round(cv.width / 22));
       for (var i = 0; i < n; i++) pts.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 }); }
