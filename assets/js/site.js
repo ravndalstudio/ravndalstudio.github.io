@@ -23,4 +23,23 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
   });
+  // Animasjoner: scroll-reveal, topbar-skygge, lysglimt som følger musen
+  var topbar = document.querySelector('.topbar');
+  function onScroll() { topbar.classList.toggle('scrolled', window.scrollY > 20); }
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  var items2 = document.querySelectorAll('#main > article, .reveal');
+  items2.forEach(function (el) { el.classList.add('reveal'); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items2.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+  } else { items2.forEach(function (el) { el.classList.add('in'); }); }
+  document.querySelectorAll('#main > article').forEach(function (a) {
+    a.addEventListener('pointermove', function (e) {
+      var r = a.getBoundingClientRect();
+      a.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      a.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
 })();
